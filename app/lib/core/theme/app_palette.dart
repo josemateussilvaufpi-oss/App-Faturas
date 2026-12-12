@@ -25,8 +25,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     return AppPalette(
       dark: dark,
       softSurface: dark ? scheme.surfaceContainerHigh : Colors.white,
-      softBorder: dark ? scheme.outlineVariant : const Color(0xFFE2E8F0),
-      trackSurface: dark ? scheme.surfaceContainerHighest : const Color(0xFFF0F1F5),
+      softBorder: dark ? scheme.outlineVariant : const Color(0xFFECECEF),
+      trackSurface: dark ? scheme.surfaceContainerHighest : const Color(0xFFEDEDF0),
     );
   }
 
@@ -46,6 +46,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
   // a cor que o usuário escolheu para o cartão) — mas sem receber `dark`.
 
   Color avatarBackground(int hue) => AppColors.avatarBackground(hue, dark: dark);
+  Color avatarForeground(int hue) => AppColors.avatarForegroundFor(hue);
   Color tagBackground(int hue) => AppColors.tagBackground(hue, dark: dark);
   Color tagForeground(int hue) => AppColors.tagForeground(hue, dark: dark);
   Color iconTint(double hue) => AppColors.iconTint(hue, dark: dark);
@@ -77,6 +78,26 @@ class AppPalette extends ThemeExtension<AppPalette> {
             offset: const Offset(0, 3),
           ),
         ];
+
+  // ── Card de destaque ────────────────────────────────────────────────
+  // Escuro nos dois temas (ver [AppColors.heroLight]), então os avisos
+  // sobre ele não precisam inverter com o tema: tons claros sempre.
+
+  /// Fundo do card de destaque (total do mês, saldo a guardar).
+  Color get hero => dark ? AppColors.heroDark : AppColors.heroLight;
+
+  /// Texto e ícones sobre [hero].
+  Color get onHero => AppColors.onHero;
+
+  /// Meta de gastos perto do limite.
+  Color get nearLimitOnHero => const Color(0xFFFFD68A);
+
+  /// Meta de gastos estourada.
+  Color get overLimitOnHero => AppColors.overLimitOnPrimary;
+
+  /// Ponta final do degradê dos cards de destaque. Aqui clareia em vez de
+  /// escurecer: o fundo já é quase preto, e profundidade nele é luz.
+  Color heroGradientEnd(Color base) => Color.lerp(base, Colors.white, 0.08)!;
 
   @override
   AppPalette copyWith({

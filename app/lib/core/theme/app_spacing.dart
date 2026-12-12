@@ -1,19 +1,15 @@
-/// Escala de espaçamento do app.
+/// Escala de espaçamento do app, na grade de 4px.
 ///
-/// Prefira os passos principais (xs, sm, md, lg, xl) em código novo. Os
-/// meios-passos existem porque a interface já foi construída com eles em
-/// respiros dentro de uma linha (ícone + texto, chip + rótulo); normalizar
-/// tudo agora mexeria no layout de dezenas de telas sem ganho visível.
+/// Os meios-passos de 6, 10 e 14 saíram: cada tela usava um deles num lugar
+/// diferente, e o ritmo entre blocos parecidos não batia. [xxs] fica para
+/// ajustes finos dentro de um controle pequeno.
 class AppSpacing {
   const AppSpacing._();
 
   static const double xxs = 2;
   static const double xs = 4;
-  static const double xsPlus = 6;
   static const double sm = 8;
-  static const double smPlus = 10;
   static const double md = 12;
-  static const double mdPlus = 14;
   static const double lg = 16;
   static const double xl = 24;
 }
@@ -31,10 +27,10 @@ class AppRadius {
   static const double sm = 8;
 
   /// Padrão: cards de lista, campos, botões, toast.
-  static const double md = 14;
+  static const double md = 18;
 
   /// Superfícies grandes: diálogos, card primário, seletor segmentado.
-  static const double lg = 20;
+  static const double lg = 24;
 
   /// Cápsula — o valor é só grande o bastante para arredondar por completo.
   static const double pill = 999;
